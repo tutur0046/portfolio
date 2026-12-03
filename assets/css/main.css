@@ -2583,3 +2583,392 @@ section,
     width: 100%;
     margin-left: 0;
 }
+
+/* --- Portfolio and site-wide usability refinements --- */
+:root {
+  --background-color: #0b1220;
+  --default-color: #d3deeb;
+  --heading-color: #f5f8fc;
+  --accent-color: #66d9c5;
+  --surface-color: #121e2d;
+  --contrast-color: #08131d;
+  --nav-color: #a7b5c7;
+  --nav-hover-color: #f5f8fc;
+  --nav-mobile-background-color: #121e2d;
+  --nav-dropdown-background-color: #121e2d;
+  --nav-dropdown-color: #f5f8fc;
+  --nav-dropdown-hover-color: #66d9c5;
+  scroll-padding-top: 1.5rem;
+}
+
+.light-background {
+  --background-color: #0f1928;
+  --surface-color: #152337;
+}
+
+.dark-background {
+  --background-color: #08111e;
+  --default-color: #d3deeb;
+  --heading-color: #f5f8fc;
+  --surface-color: #121e2d;
+  --contrast-color: #08131d;
+}
+
+body {
+  line-height: 1.65;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+section,
+.section {
+  padding: 76px 0;
+}
+
+.section-title {
+  padding-bottom: 42px;
+}
+
+.section-title h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+}
+
+.section-title p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: color-mix(in srgb, var(--default-color), transparent 18%);
+}
+
+.header {
+  --background-color: #0b1523;
+  --contrast-color: #08131d;
+}
+
+.header .header-container {
+  border-color: rgba(165, 190, 214, 0.13);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+.navmenu a {
+  border-radius: 10px;
+  margin: 2px 0;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  background: rgba(102, 217, 197, 0.08);
+}
+
+.hero .btn-primary,
+.portfolio .project-link {
+  border: 0;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(102, 217, 197, 0.18);
+}
+
+.hero .btn-primary:hover,
+.portfolio .project-link:hover {
+  color: var(--contrast-color);
+  background: #8ce8d8;
+  transform: translateY(-2px);
+}
+
+.portfolio .section-title {
+  padding-bottom: 34px;
+}
+
+.portfolio .portfolio-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+  border: 0;
+}
+
+.portfolio .portfolio-tabs .nav-item {
+  min-width: 0;
+}
+
+.portfolio .portfolio-tab {
+  display: flex;
+  width: 100%;
+  min-height: 82px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  color: var(--default-color);
+  text-align: left;
+  background: var(--surface-color);
+  border: 1px solid rgba(165, 190, 214, 0.14);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.portfolio .portfolio-tab:hover {
+  color: var(--heading-color);
+  border-color: rgba(102, 217, 197, 0.5);
+  transform: translateY(-2px);
+}
+
+.portfolio .portfolio-tab.active,
+.portfolio .portfolio-tab.active:hover {
+  color: var(--heading-color);
+  background: rgba(102, 217, 197, 0.1);
+  border-color: var(--accent-color);
+}
+
+.portfolio .portfolio-tab-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  color: var(--accent-color);
+  background: rgba(102, 217, 197, 0.1);
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.portfolio .portfolio-tab-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.portfolio .portfolio-tab-copy > span {
+  font-weight: 700;
+}
+
+.portfolio .portfolio-tab-copy small {
+  margin-top: 4px;
+  color: #a7b5c7;
+  font-size: 0.8rem;
+}
+
+.portfolio .portfolio-tab-count {
+  margin-left: auto;
+  color: #8293a8;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.portfolio .tab-content {
+  padding: clamp(16px, 2.5vw, 28px);
+  background: rgba(6, 14, 25, 0.32);
+  border: 1px solid rgba(165, 190, 214, 0.1);
+  border-radius: 18px;
+}
+
+.portfolio .tab-pane > .p-4 {
+  padding: clamp(18px, 2.5vw, 26px) !important;
+  margin-bottom: 22px !important;
+  background: var(--surface-color) !important;
+  border: 1px solid rgba(102, 217, 197, 0.2) !important;
+  border-radius: 14px !important;
+}
+
+.portfolio .tab-pane > .p-4 h4 {
+  color: var(--accent-color) !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.portfolio .tab-pane > .p-4 p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.portfolio .accordion {
+  --bs-accordion-bg: var(--surface-color);
+  --bs-accordion-color: var(--default-color);
+  --bs-accordion-btn-bg: var(--surface-color);
+  --bs-accordion-btn-color: var(--heading-color);
+  --bs-accordion-active-bg: #1a3040;
+  --bs-accordion-active-color: var(--heading-color);
+  --bs-accordion-border-color: rgba(165, 190, 214, 0.13);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(102, 217, 197, 0.16);
+}
+
+.portfolio .accordion-item {
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--bs-accordion-border-color);
+  border-radius: 12px;
+}
+
+.portfolio .accordion-item:first-child {
+  margin-top: 0;
+}
+
+.portfolio .accordion-button {
+  min-height: 62px;
+  padding: 16px 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.portfolio .accordion-button:not(.collapsed) {
+  box-shadow: inset 0 -1px 0 var(--bs-accordion-border-color);
+}
+
+.portfolio .accordion-button > i {
+  flex: 0 0 auto;
+  color: var(--accent-color) !important;
+}
+
+.portfolio .accordion-body {
+  padding: clamp(18px, 2.5vw, 28px);
+}
+
+.portfolio .accordion-body p {
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.portfolio .accordion-body p:last-child {
+  margin-bottom: 0;
+}
+
+.portfolio .accordion-body strong {
+  color: var(--heading-color);
+}
+
+.portfolio .accordion-body img {
+  width: 100%;
+  max-height: 270px;
+  object-fit: cover;
+  border: 1px solid rgba(165, 190, 214, 0.15);
+  border-radius: 12px;
+}
+
+.portfolio .portfolio-projects-title {
+  padding-top: 24px;
+  margin-top: 46px !important;
+}
+
+.portfolio .project-card {
+  overflow: hidden;
+  color: var(--default-color);
+  background: var(--surface-color);
+  border: 1px solid rgba(165, 190, 214, 0.13);
+  border-radius: 16px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio .project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(102, 217, 197, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+.portfolio .project-card > a:first-child {
+  display: block;
+  overflow: hidden;
+  background: #0b1421;
+}
+
+.portfolio .project-card .card-img-top {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.portfolio .project-card:hover .card-img-top {
+  transform: scale(1.035);
+}
+
+.portfolio .project-card .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+}
+
+.portfolio .project-card .card-title {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+}
+
+.portfolio .project-card .card-text {
+  flex: 1;
+  color: color-mix(in srgb, var(--default-color), transparent 12%);
+  line-height: 1.7;
+}
+
+.portfolio .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.portfolio .project-tags .badge {
+  padding: 7px 10px;
+  color: #b6f2e8;
+  background: rgba(102, 217, 197, 0.12) !important;
+  border: 1px solid rgba(102, 217, 197, 0.18);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.portfolio .project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 15px;
+}
+
+.footer {
+  border-top: 1px solid rgba(165, 190, 214, 0.1);
+}
+
+@media (max-width: 767.98px) {
+  section,
+  .section {
+    padding: 58px 0;
+  }
+
+  .portfolio .portfolio-tabs {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .portfolio .portfolio-tab {
+    min-height: 68px;
+    padding: 11px 14px;
+  }
+
+  .portfolio .tab-content {
+    padding: 12px;
+  }
+
+  .portfolio .accordion-button {
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+
+  .portfolio .project-card .card-img-top {
+    height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

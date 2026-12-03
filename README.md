@@ -14,6 +14,14 @@ Le portfolio est structuré pour offrir une vision complète de mon profil :
 - **Projets personnels** : Mise en avant de mes créations (IA, serveurs, etc.).
 - **CV interactif** : Accès direct à mes expériences et formations.
 
+## Organisation des images
+
+Les images du portfolio sont rangées dans `assets/img/portfolio/` :
+
+- `1st/` : images des activités de compétences (AC) de première année. Les noms des fichiers sont conservés.
+- `perso/` : images des projets personnels, comme `jarvis.jpg` et `netcup.jpg`.
+- `placeholder.svg` : image utilisée lorsqu'une activité n'a pas encore d'illustration.
+
 ---
 
 ## Compétences mises en avant
